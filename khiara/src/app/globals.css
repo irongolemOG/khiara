@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #f8f5f2;
+  --beige: #e8dfd8;
+  --blush: #f3e8e6;
+  --gold: #c8a97e;
+  --gold-light: #e2c99a;
+  --gold-dark: #a07d52;
+  --brown: #4a3f35;
+  --brown-light: #7a6b5e;
+  --dark: #1a1410;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--brown);
+  font-family: var(--font-inter), sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+/* Utility classes */
+.section-eyebrow {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.section-title {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(32px, 4.5vw, 56px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--brown);
+  letter-spacing: -0.01em;
+}
+
+.gold-divider {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 16px 0;
+}
+
+/* Nav underline animation */
+.nav-link {
+  position: relative;
+  padding-bottom: 2px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Animate on scroll via IntersectionObserver */
+.anim-fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+.anim-fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.anim-fade-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+.anim-fade-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.anim-fade-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+}
+.anim-fade-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Stagger delays */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+
+/* Card hover */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(74, 63, 53, 0.14);
+}
+
+/* Button styles */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold);
+  color: var(--dark);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-gold:hover {
+  background: var(--gold-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200, 169, 126, 0.35);
+}
+
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--brown);
+  color: var(--brown);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 13px 36px;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+.btn-outline-dark:hover {
+  background: var(--brown);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255,255,255,0.5);
+  color: white;
+  font-family: var(--font-inter), sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 13px 36px;
+  text-decoration: none;
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.2s ease;
+}
+.btn-outline-white:hover {
+  border-color: var(--gold);
+  background: rgba(200,169,126,0.1);
+  transform: translateY(-2px);
+}
+
+/* Ticker */
+.ticker-container {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 22s linear infinite;
+}
+
+/* Category card */
+.cat-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.cat-card .cat-img {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.cat-card:hover .cat-img {
+  transform: scale(1.06);
+}
+.cat-card .cat-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26,20,16,0.8) 0%, rgba(26,20,16,0.1) 60%, transparent 100%);
+  transition: opacity 0.35s ease;
+}
+.cat-card:hover .cat-overlay {
+  opacity: 0.9;
+}
+.cat-card .cat-text {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 20px;
+  transition: transform 0.35s ease;
+}
+.cat-card:hover .cat-text {
+  transform: translateY(-4px);
+}
+
+/* Product card */
+.product-card {
+  background: white;
+  overflow: hidden;
+}
+.product-card .prod-img {
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.product-card:hover .prod-img {
+  transform: scale(1.05);
+}
+.product-card .prod-action {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.product-card:hover .prod-action {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* WhatsApp float */
+.wa-float {
+  animation: bounceOnce 0.6s ease-out 1.5s both;
+}
+
+/* Form inputs */
+.form-input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: white;
+  padding: 14px 18px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease;
+  font-family: var(--font-inter), sans-serif;
+}
+.form-input::placeholder {
+  color: rgba(255,255,255,0.35);
+}
+.form-input:focus {
+  border-color: rgba(200,169,126,0.6);
+}
